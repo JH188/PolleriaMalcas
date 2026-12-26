@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=8" />
+    <link rel="stylesheet" href="style.css?v=9" />
 
     <!-- Aviso temporal de mejoras -->
     <style>
@@ -148,7 +148,7 @@
         <a class="pill-x" href="#contacto">Contacto</a>
       </nav>
 
-      <button id="openCart" class="cart-x" aria-label="Ver carrito">
+      <button id="openCart" class="cart-x" aria-controls="cart" aria-expanded="false" aria-label="Ver carrito">
         <span class="cart-ico">🛒</span>
         <span class="cart-label">Ver carrito</span>
         <span class="cart-count" id="cart-count">0</span>
@@ -1173,7 +1173,7 @@
             <h4>🎉 Promo de Hoy</h4>
             <p>xxxxxxxx</p>
             <div class="price-actions">
-              <span class="price">AUN NO DISPONIBLE</span><button class="btn add-btn">XXXXX</button>
+              <span class="price">AUN NO DISPONIBLE</span><button class="btn add-btn" disabled>Próximamente</button>
             </div>
           </div>
         </article>
@@ -1184,7 +1184,7 @@
             <h4>🔥 Promo de hoy</h4>
             <p>XXXXXXXXXX</p>
             <div class="price-actions">
-              <span class="price">AUN NO DISPONIBLE</span><button class="btn add-btn">XXXXXX</button>
+              <span class="price">AUN NO DISPONIBLE</span><button class="btn add-btn" disabled>Próximamente</button>
             </div>
           </div>
         </article>
@@ -1341,55 +1341,83 @@
     </footer>
 
     <!-- ====== CARRITO (drawer) ====== -->
-    <div id="cart" class="cart">
-      <div class="cart-head">
-        <h3>Tu pedido</h3>
-        <button id="closeCart" class="icon-btn">✕</button>
-      </div>
-
-      <!-- Lista de productos -->
-      <div id="cart-items" class="cart-items"></div>
-
-      <!-- Campos de datos -->
-      <div class="cart-note">
-        <input type="text" id="cliente" placeholder="👤 Tu nombre" />
-        <input type="text" id="direccion" placeholder="📍 Dirección exacta" />
-        <div class="pago-metodo">
-          <label>💳 Método de pago:</label>
-          <div class="pago-opciones">
-            <label>
-              <input type="radio" name="pago" value="Yape" checked />
-              <img src="imagenes/yape.png" alt="Yape" />
-            </label>
-            <label>
-              <input type="radio" name="pago" value="Plin" />
-              <img src="imagenes/plin.jpg" alt="Plin" />
-            </label>
-            <label>
-              <input type="radio" name="pago" value="Visa" />
-              <img src="imagenes/visa.jpeg" alt="Visa" />
-            </label>
-          </div>
+    <div id="cart" class="cart cart-v2" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" inert>
+      <header class="cart-head">
+        <div>
+          <p class="cart-step-caption" id="cart-step-caption">Paso 1 de 2</p>
+          <h3 id="cart-title">Tu pedido</h3>
         </div>
+        <button type="button" id="closeCart" class="icon-btn" aria-label="Cerrar carrito">✕</button>
+      </header>
+
+      <div class="cart-progress" aria-label="Progreso del pedido">
+        <span id="cart-progress-products" aria-current="step"><b>1</b> Productos</span>
+        <span class="cart-progress-line" aria-hidden="true"></span>
+        <span id="cart-progress-details"><b>2</b> Entrega y pago</span>
       </div>
 
-      <!-- Totales -->
-      <div class="cart-foot">
-        <div class="totals"><span>Subtotal</span><strong id="subtotal">S/ 0.00</strong></div>
-        <div class="totals"><span>Delivery</span><strong id="delivery">Gratis 😄</strong></div>
-        <div class="totals grand"><span>Total</span><strong id="grand">S/ 0.00</strong></div>
+      <div id="cart-scroll" class="cart-scroll">
+        <section id="cart-step-products" aria-label="Productos de tu pedido">
+          <div class="cart-section-head">
+            <strong id="cart-product-count" aria-live="polite">0 productos</strong>
+            <button type="button" id="continueShopping" class="cart-link">+ Seguir comprando</button>
+          </div>
+          <div id="cart-items" class="cart-items"></div>
+        </section>
 
-        <button id="sendWhatsApp" class="btn-whatsapp big">
-          <img src="imagenes/whatsapp.jpg" alt="WhatsApp" />
+        <section id="cart-step-details" class="cart-details" aria-label="Datos para la entrega" hidden>
+          <button type="button" id="cartBack" class="cart-link">← Volver a productos</button>
+
+          <div class="cart-form-box">
+            <h4>¿A dónde llevamos tu pedido?</h4>
+            <label for="cliente">Nombre y apellido</label>
+            <input type="text" id="cliente" placeholder="Escribe tu nombre" autocomplete="name" required />
+            <label for="direccion">Dirección exacta</label>
+            <input type="text" id="direccion" placeholder="Calle, número y referencia" autocomplete="street-address" required />
+          </div>
+
+          <fieldset class="cart-form-box pago-metodo">
+            <legend>Método de pago</legend>
+            <div class="pago-opciones">
+              <label>
+                <input type="radio" name="pago" value="Yape" required />
+                <span class="cart-pay-option"><img src="imagenes/yape.png" alt="" /><span>Yape</span></span>
+              </label>
+              <label>
+                <input type="radio" name="pago" value="Plin" required />
+                <span class="cart-pay-option"><img src="imagenes/plin.jpg" alt="" /><span>Plin</span></span>
+              </label>
+              <label>
+                <input type="radio" name="pago" value="Visa" required />
+                <span class="cart-pay-option"><img src="imagenes/visa.jpeg" alt="" /><span>Visa</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="cart-form-box cart-review">
+            <h4>Resumen de tu pedido</h4>
+            <div id="cart-review-list"></div>
+            <p class="cart-confirm-note">Confirmaremos tu pedido por WhatsApp.</p>
+          </div>
+        </section>
+      </div>
+
+      <footer class="cart-foot">
+        <div class="totals"><span>Subtotal</span><strong id="subtotal">S/ 0.00</strong></div>
+        <div class="totals"><span>Delivery</span><strong id="delivery">Gratis</strong></div>
+        <div class="totals grand"><span>Total</span><strong id="grand" aria-live="polite">S/ 0.00</strong></div>
+        <button type="button" id="cartNext" class="cart-primary" disabled>Continuar pedido <span aria-hidden="true">→</span></button>
+        <button type="button" id="sendWhatsApp" class="btn-whatsapp big" hidden>
+          <img src="imagenes/whatsapp.jpg" alt="" />
           Enviar pedido por WhatsApp
         </button>
-      </div>
+      </footer>
     </div>
 
     <!-- FONDO OSCURO -->
     <div id="overlay" class="overlay"></div>
 
     <!-- Tu JS (con openWhatsApp y sin wa.me) -->
-    <script src="app.js?v=9"></script>
+    <script src="app.js?v=10"></script>
   </body>
 </html>
