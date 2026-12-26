@@ -648,7 +648,3 @@ Quedo pendiente de la confirmación de mi pedido 😊`;
     });
 }
 
-
-      sending = false;
-    });
-}
