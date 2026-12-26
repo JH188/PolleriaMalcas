@@ -17,6 +17,78 @@
     />
     <link rel="stylesheet" href="style.css?v=7" />
 
+    <!-- Aviso temporal de mejoras -->
+    <style>
+      .site-update {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 14px 0 0;
+        padding: 12px 16px;
+        background: #fff5e8;
+        border: 1px solid #f4dcc0;
+        border-left: 4px solid #f77f00;
+        border-radius: 12px;
+        color: #30231b;
+        line-height: 1.45;
+      }
+
+      .site-update__icon {
+        display: grid;
+        place-items: center;
+        flex: 0 0 28px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #f77f00;
+        color: #fff;
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      .site-update__copy {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+        min-width: 0;
+      }
+
+      .site-update__title {
+        color: #8b251c;
+        font-size: .98rem;
+        font-weight: 700;
+      }
+
+      .site-update__message {
+        margin: 0;
+        font-size: .9rem;
+      }
+
+      @media (max-width: 640px) {
+        .site-update {
+          align-items: flex-start;
+          gap: 10px;
+          padding: 11px 12px;
+          margin-top: 10px;
+        }
+
+        .site-update__copy {
+          display: block;
+        }
+
+        .site-update__title {
+          display: block;
+          font-size: .9rem;
+          margin-bottom: 3px;
+        }
+
+        .site-update__message {
+          font-size: .82rem;
+        }
+      }
+    </style>
+
     <!-- Favicons -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -104,6 +176,14 @@
 
     <!-- Menú + filtros -->
     <section id="menu" class="container">
+      <!-- Aviso de actualización: quitar este bloque cuando terminen las mejoras -->
+      <aside class="site-update" aria-label="Aviso de actualización">
+        <span class="site-update__icon" aria-hidden="true">i</span>
+        <div class="site-update__copy">
+          <strong class="site-update__title">¡Estamos mejorando para ti!</strong>
+          <p class="site-update__message">Estamos actualizando nuestra web para brindarte una mejor experiencia.</p>
+        </div>
+      </aside>
       <div class="section-head">
         <h3>Menú</h3>
         <div class="filters">
