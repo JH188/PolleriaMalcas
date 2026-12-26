@@ -177,6 +177,15 @@ function openWhatsApp(rawText) {
 
 /* ====== INICIAL ====== */
 window.addEventListener("DOMContentLoaded", () => {
+  // Sincroniza los precios de carritos guardados antes de una actualización de carta.
+  const preciosActuales = new Map(
+    $$(".card[data-name][data-price]").map(card => [card.dataset.name, Number(card.dataset.price)])
+  );
+  cart.forEach(item => {
+    const precio = preciosActuales.get(item.name);
+    if (Number.isFinite(precio)) item.price = precio;
+  });
+
   limpiarCremasAntiguas();
 
   const yearEl = $("#year");
@@ -275,6 +284,7 @@ function addToCart(item) {
 
   if (idx > -1) {
     cart[idx].qty++;
+    cart[idx].price = item.price;
     if (!cart[idx].cremas) cart[idx].cremas = {};
   } else {
     cart.push(item);
@@ -633,6 +643,11 @@ Quedo pendiente de la confirmación de mi pedido 😊`;
         btn.disabled = false;
         btn.textContent = oldTxt || "Enviar pedido por WhatsApp";
       }
+
+      sending = false;
+    });
+}
+
 
       sending = false;
     });
