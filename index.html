@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=7" />
+    <link rel="stylesheet" href="style.css?v=8" />
 
     <!-- Aviso temporal de mejoras -->
     <style>
@@ -186,7 +186,11 @@
       </aside>
       <div class="section-head">
         <h3>Menú</h3>
-        <div class="filters">
+        <div class="catalog-search">
+          <span class="catalog-search__icon" aria-hidden="true"></span>
+          <input id="search" class="search" type="search" aria-label="Buscar en el menú" placeholder="Buscar platos: pollo, parrillas, chaufa..." autocomplete="off" />
+        </div>
+        <div class="filters" role="group" aria-label="Categorías del menú">
           <button class="chip active" data-filter="all">Todos</button>
           <button class="chip" data-filter="pollos">Pollos y Combos</button>
           <button class="chip" data-filter="parrillas">Parrillas</button>
@@ -198,7 +202,6 @@
           <button class="chip" data-filter="ensaladas">Ensaladas</button>
           <button class="chip" data-filter="bebidas">Bebidas</button>
         </div>
-        <input id="search" class="search" placeholder="Buscar: Promociones, Lomo, Chicha..." />
       </div>
 
       <!-- Grid productos -->
@@ -1387,6 +1390,6 @@
     <div id="overlay" class="overlay"></div>
 
     <!-- Tu JS (con openWhatsApp y sin wa.me) -->
-    <script src="app.js?v=8"></script>
+    <script src="app.js?v=9"></script>
   </body>
 </html>
